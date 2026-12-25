@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Martin Rumíšek · Rumitech</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f2ece3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15110e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/v/ikona.png">
+  <meta name="apple-mobile-web-app-title" content="Martin Rumíšek">
+  <link rel="preload" href="/fonts/fraunces-latin-soft-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    body { min-height: 100svh; display: grid; place-items: center; padding: 24px 16px calc(24px + env(safe-area-inset-bottom)); }
+    .vcard { width: min(420px, 100%); text-align: center; }
+    html, body { overflow-x: clip; }
+    .vcard .stage { width: 280px; margin: 0 auto -6px; }
+    .vcard .flutes { inset: -8% -34% 0; }
+    .vcard h1 { font-size: clamp(36px, 10vw, 44px); font-weight: 420; margin: 8px 0 4px; letter-spacing: -0.03em; }
+    .vcard .role { color: var(--muted); margin: 0 0 26px; }
+    .vcard .brand-name { margin: 0 0 26px; color: var(--accent); font-weight: 600; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; }
+    .list { display: grid; gap: 10px; }
+    .row {
+      display: flex; align-items: center; gap: 14px; text-align: left;
+      padding: 14px 16px; border-radius: 20px; text-decoration: none;
+      background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+      transition: transform .2s, border-color .2s;
+    }
+    .row:active { transform: scale(.98); }
+    .row .ico { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .row .ico svg { width: 20px; height: 20px; }
+    .row small { display: block; color: var(--muted); font-size: 13px; line-height: 1.3; }
+    .row b { font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
+    .save { margin-top: 16px; width: 100%; justify-content: center; padding: 15px 20px; font-size: 16px; }
+    .note { margin-top: 22px; font-size: 13px; color: var(--muted); }
+    .note a { color: var(--muted); }
+    .save { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+    .locked p { color: var(--muted); margin: 4px 0 22px; }
+    .locked:not([hidden]) ~ .note { display: none; }
+    .keep { margin-top: 10px; width: 100%; justify-content: center; padding: 14px 20px; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; color: var(--text); }
+    .sheet {
+      width: min(400px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 26px; padding: 26px 24px 22px;
+      background: var(--surface); color: var(--text); box-shadow: 0 30px 80px -20px rgba(0,0,0,.45); text-align: left;
+    }
+    .sheet::backdrop { background: rgba(20,15,10,.45); backdrop-filter: blur(3px); }
+    .sheet h2 { font-size: 26px; margin: 0 0 14px; }
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: var(--bg-2); margin: 0 0 12px; }
+    .seg button, .chips button { font: inherit; font-size: 14px; font-weight: 600; border: 0; cursor: pointer; color: var(--muted); background: none; }
+    .seg button { padding: 8px 6px; border-radius: 10px; }
+    .seg button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+    .chips button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; }
+    .chips button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .steps { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 10px; min-height: 8.5em; align-content: start; }
+    .steps li { padding-left: 4px; }
+    .glyph { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); vertical-align: -7px; }
+    .glyph svg { width: 16px; height: 16px; }
+    .sheet-note { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+    .sheet .close { width: 100%; justify-content: center; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main class="vcard">
+    <div class="stage pop">
+      <div class="flutes" data-shape="card" aria-hidden="true"></div>
+      <div class="tilt-group" data-tilt>
+        <div class="arch" aria-hidden="true"><img class="inner" src="/assets/martin-cut-600.webp" alt="" decoding="async"></div>
+        <div class="pop-person">
+          <img src="/assets/martin-cut-600.webp" width="600" height="551" alt="Martin Rumíšek" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+    <h1>Martin Rumíšek</h1>
+    <p class="brand-name">Rumitech</p>
+
+    <div class="unlocked" hidden>
+      <div class="list">
+        <a class="row" data-k="tel"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><span><small>Zavolat</small><b></b></span></a>
+        <a class="row" data-k="email"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span><small>E-mail</small><b></b></span></a>
+        <a class="row" data-k="web" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span><span><small>Web</small><b></b></span></a>
+      </div>
+      <button type="button" class="btn btn-primary save">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Uložit kontakt
+      </button>
+      <button type="button" class="btn btn-ghost keep">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 9v6M9 12h6"/></svg>
+        Přidat na plochu nebo do záložek
+      </button>
+    </div>
+    <dialog class="sheet" aria-labelledby="sheet-title">
+      <h2 id="sheet-title">Uložit vizitku</h2>
+      <div class="seg" role="tablist" aria-label="Zařízení">
+        <button type="button" role="tab" data-dev="ios">iPhone</button>
+        <button type="button" role="tab" data-dev="android">Android</button>
+        <button type="button" role="tab" data-dev="desktop">Počítač</button>
+      </div>
+      <div class="chips" role="tablist" aria-label="Prohlížeč"></div>
+      <ol class="steps"></ol>
+      <p class="sheet-note">Vizitka zůstane uložená v tomto zařízení a otevře se i bez QR kódu.</p>
+      <button type="button" class="btn btn-primary close">Rozumím</button>
+    </dialog>
+    <div class="locked" hidden>
+      <p>Tahle vizitka se otevírá přes QR kód nebo NFC kartu.</p>
+      <a class="btn btn-ghost" href="/">Přejít na rumisek.cz</a>
+    </div>
+    <p class="note"><a href="/">rumisek.cz</a></p>
+  </main>
+  <script src="/tilt.js" defer></script>
+  <script src="/flutes.js" defer></script>
+  <script src="/v/karta.js"></script>
+  <script src="/v/vizitka.js" defer></script>
+</body>
+</html>
