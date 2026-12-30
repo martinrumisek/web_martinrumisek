@@ -292,3 +292,15 @@ h2 { font-size: clamp(30px, 3.6vw, 42px); font-weight: 420; letter-spacing: -0.0
   pointer-events: none;
 }
 .pop-person img { width: 100%; height: auto; }
+
+/* Osobní údaje: odkaz v patičce a okno */
+.legal { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+.udaje-btn { font: inherit; color: inherit; background: none; border: 0; padding: 10px 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.udaje-btn:hover { color: var(--accent); }
+.udaje { position: fixed; inset: 0; margin: auto; width: min(560px, calc(100% - 32px)); height: fit-content; max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; box-sizing: border-box; padding: clamp(22px, 5vw, 36px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.6; text-align: left; }
+.udaje::backdrop { background: rgba(21, 17, 14, .55); }
+.udaje h2 { margin: 0 0 14px; font-family: var(--serif); font-size: 28px; line-height: 1.15; }
+.udaje p { margin: 0 0 14px; color: var(--text); max-width: none; }
+.udaje a { color: inherit; text-underline-offset: 3px; }
+.udaje-close { font: 600 16px/1 var(--sans); min-height: 48px; padding: 0 24px; margin-top: 6px; border: 0; border-radius: 999px; background: var(--text); color: var(--bg); cursor: pointer; }
+.udaje-btn:focus-visible, .udaje-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
